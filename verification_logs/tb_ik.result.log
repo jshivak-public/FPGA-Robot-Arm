@@ -1,0 +1,5 @@
+PASS tb_ik: 236 geometry vectors (angle tolerance 0.125 deg)
+- sim/tb_ik.sv:260: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.54
+- Verilator: $finish at 184us; walltime 0.011 s; speed 16.952 ms/s
+- Verilator: cpu 0.011 s on 1 threads; allocated 2 MB

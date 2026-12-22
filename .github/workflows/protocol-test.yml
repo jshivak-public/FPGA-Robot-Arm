@@ -1,0 +1,11 @@
+name: C++ protocol test
+on: [push, pull_request]
+jobs:
+  protocol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run standalone protocol test
+        run: |
+          g++ -std=c++17 -Wall -Wextra -pedantic -Ihost/arm_bridge/include host/tests/test_protocol.cpp -o /tmp/arm_protocol_test
+          /tmp/arm_protocol_test

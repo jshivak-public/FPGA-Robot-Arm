@@ -1,0 +1,5 @@
+PASS tb_servo_bus: 12 wire packets, valid readback, checksum rejection and timeout
+- sim/tb_servo_bus.sv:76: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.54
+- Verilator: $finish at 2ms; walltime 0.009 s; speed 216.498 ms/s
+- Verilator: cpu 0.009 s on 1 threads; allocated 2 MB

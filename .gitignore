@@ -1,0 +1,26 @@
+# FPGA and simulation build products
+/build/
+/vivado_project/
+.Xil/
+*.jou
+*.wdb
+*.bit
+*.dcp
+*.str
+*.pb
+*.log
+!verification_logs/*.log
+# ROS 2 / colcon
+/install/
+/log/
+/host/build/
+/host/install/
+/host/log/
+/host/test_protocol
+# Python and editor files
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
