@@ -4,6 +4,22 @@ A simulation-first 3-DOF robotic arm controller combining SystemVerilog motion-c
 
 **Project status:** RTL simulation prototype. Physical assembly, FPGA implementation and ROS 2 runtime validation remain outstanding. The controller is an AI-assisted extension of earlier ECE 385 study RTL; see the [controller guide](docs/controller-guide.md) for provenance and limitations.
 
+<p align="center"><img src="https://raw.githubusercontent.com/jshivak-public/james-shivak-portfolio/main/public/projects/robotic-arm/fusion.webp" alt="Fusion 360 CAD model of the proposed three-axis robotic arm" width="650"></p>
+
+*Mechanical CAD model; the physical arm is not yet assembled.*
+
+[Engineering portfolio](https://james-shivak-portfolio.vercel.app) · [Verification results](VERIFICATION.md) · [ROS 2 host guide](host/README.md)
+
+## Engineering highlights
+
+| Control function | Implementation |
+|---|---|
+| Inverse kinematics | Q9.7 fixed-point angles, CORDIC atan2, integer square root |
+| Motion planning | Joint limits and synchronized digital differential analyzer (DDA) steps |
+| Servo communication | ST3215 protocol, 1 Mbps half-duplex UART and status readback |
+| Host integration | C++ ROS 2 bridge, OpenCV target candidates and explicit motion selection |
+| Verification | 236 IK vectors, six passing RTL benches and a standalone C++ protocol test (archived results) |
+
 ## Architecture
 
 ```mermaid
@@ -73,6 +89,10 @@ g++ -std=c++17 -Wall -Wextra -pedantic -Ihost/arm_bridge/include host/tests/test
 ```
 
 ## Verification and limitations
+
+<p align="center"><img src="https://raw.githubusercontent.com/jshivak-public/james-shivak-portfolio/main/public/projects/robotic-arm/trajectory.png" alt="Earlier motion-planning simulation waveform" width="760"></p>
+
+*Earlier block-level motion simulation shown for illustration; see the archived verification report for tests of the current source.*
 
 The supplied verification archive records six passing RTL benches, including 236 IK vectors, and a passing standalone C++ protocol test. See [verification results](VERIFICATION.md) and the archived logs. These are digital simulations, not measurements of physical motion. ROS nodes have not been compiled or run in the supplied environment. Hardware bring-up requires verified pin constraints, electrical interfaces, calibration and independent physical stopping provisions.
 
